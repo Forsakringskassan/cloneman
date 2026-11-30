@@ -86,7 +86,7 @@
     "@forsakringskassan/eslint-config-vitest": "15.14.1",
     "@forsakringskassan/prettier-config": "3.7.15",
     "@html-validate/release-scripts": "7.6.22",
-    "@microsoft/api-extractor": "7.60.1",
+    "@microsoft/api-extractor": "7.60.2",
     "@tsconfig/node22": "22.0.7",
     "@tsconfig/recommended": "1.0.14",
     "@tsconfig/strictest": "2.0.9",
