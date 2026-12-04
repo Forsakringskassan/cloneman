@@ -1,7 +1,4 @@
-import { Readable } from "node:stream";
-import { buffer as toBuffer } from "node:stream/consumers";
-import { pipeline } from "node:stream/promises";
-import { list } from "tar";
+import { entries } from "tar";
 import { type PackageJson, type TemplatePackageJson } from "./package-json";
 
 /**
@@ -29,55 +26,30 @@ export interface TarballContents {
  */
 export async function parseTarball(buffer: Buffer): Promise<TarballContents> {
     const files = new Map<string, Buffer>();
-    let packageJsonPromise: Promise<Buffer> | undefined;
-    let tmplPackageJsonPromise: Promise<Buffer> | undefined;
+    let tarballPackageJson: TemplatePackageJson | undefined;
+    let tmplPackageJson: PackageJson | undefined;
 
-    function readEntry(
-        entry: Parameters<typeof toBuffer>[0] & { path: string },
-    ): Promise<Buffer> {
-        const content = toBuffer(entry);
-        void content.then((data) => files.set(entry.path, data));
-        return content;
+    for await (const entry of entries(buffer)) {
+        const body = Buffer.from(await entry.bytes());
+        files.set(entry.path, body);
+        if (entry.path === "package/package.json") {
+            const text = body.toString("utf8");
+            tarballPackageJson = JSON.parse(text) as TemplatePackageJson;
+        } else if (entry.path === "package/files/package.json") {
+            const text = body.toString("utf8");
+            tmplPackageJson = JSON.parse(text) as PackageJson;
+        }
     }
 
-    const tarStream = list({
-        onReadEntry(entry) {
-            switch (entry.path) {
-                case "package/package.json": {
-                    packageJsonPromise = readEntry(entry);
-                    break;
-                }
-                case "package/files/package.json": {
-                    tmplPackageJsonPromise = readEntry(entry);
-                    break;
-                }
-                default: {
-                    void readEntry(entry);
-                    break;
-                }
-            }
-        },
-    });
-
-    await pipeline(Readable.from(buffer), tarStream);
-
-    if (!packageJsonPromise) {
+    if (!tarballPackageJson) {
         throw new Error("Could not find package.json in tarball");
     }
 
-    if (!tmplPackageJsonPromise) {
+    if (!tmplPackageJson) {
         throw new Error("Could not find files/package.json in tarball");
     }
 
-    const packageJsonBuffer = await packageJsonPromise;
-    const tarballPackageJson = JSON.parse(
-        packageJsonBuffer.toString("utf8"),
-    ) as TemplatePackageJson;
-
-    const tmplPackageJsonBuffer = await tmplPackageJsonPromise;
-    const tmplPackageJson = JSON.parse(
-        tmplPackageJsonBuffer.toString("utf8"),
-    ) as PackageJson;
+    console.log({ tarballPackageJson, tmplPackageJson, files });
 
     return { tarballPackageJson, tmplPackageJson, files };
 }
