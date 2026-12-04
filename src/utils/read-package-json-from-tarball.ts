@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
-import { list } from "tar";
+import { readFile } from "node:fs/promises";
+import { entries } from "tar";
 import { type TemplatePackageJson } from "./package-json";
 
 /**
@@ -15,26 +16,12 @@ export async function readPackageJsonFromTarball(
         throw new Error(`Tarball not found at path "${tarballPath}"`);
     }
 
-    const chunks: Buffer[] = [];
-    await list({
-        file: tarballPath,
-        onReadEntry(entry) {
-            if (entry.path === "package/package.json") {
-                entry.on("data", (chunk: Buffer) => {
-                    chunks.push(chunk);
-                });
-            } else {
-                entry.resume();
-            }
-        },
-    });
-
-    if (chunks.length === 0) {
-        throw new Error(
-            `Could not find package.json in tarball "${tarballPath}"`,
-        );
+    const tarball = await readFile(tarballPath);
+    for await (const entry of entries(tarball)) {
+        if (entry.path === "package/package.json") {
+            return JSON.parse(await entry.text()) as TemplatePackageJson;
+        }
     }
 
-    const content = Buffer.concat(chunks).toString("utf8");
-    return JSON.parse(content) as TemplatePackageJson;
+    throw new Error(`Could not find package.json in tarball "${tarballPath}"`);
 }
