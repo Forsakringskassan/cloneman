@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.32.1](https://github.com/Forsakringskassan/cloneman/compare/v1.32.0...v1.32.1) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v7.5.24 ([bfb223e](https://github.com/Forsakringskassan/cloneman/commit/bfb223ea96d0e7252295c502a63e0b61df0f5784))
+
 ## [1.32.0](https://github.com/Forsakringskassan/cloneman/compare/v1.31.0...v1.32.0) (2026-11-20)
 
 ### Features
