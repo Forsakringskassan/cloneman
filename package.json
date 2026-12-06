@@ -99,7 +99,7 @@
     "memfs": "4.80.1",
     "npm-pkg-lint": "5.5.1",
     "npm-run-all2": "9.1.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "pretty-ansi": "4.0.0",
     "stream-buffers": "3.0.3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
