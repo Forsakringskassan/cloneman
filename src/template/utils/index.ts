@@ -7,7 +7,7 @@ export { getStoredFileName } from "./get-stored-file-name";
 export { hasValidMarkers } from "./has-valid-markers";
 export { patchPartiallyManagedFile } from "./patch-partially-managed-file";
 export { prepareTemplatePackageJson } from "./prepare-template-package-json";
-export { updateRenovateWithIgnoredDeps } from "./update-renovate-with-ignored-deps";
+export { updateRenovateConfig } from "./update-renovate-config";
 export {
     APPLICATION_OWNED_FIELDS,
     BUILD_REMOVE_FIELDS,

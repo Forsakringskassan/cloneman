@@ -6,6 +6,7 @@ import { type PackageJson, matchesPatterns } from "../../utils";
  */
 export interface RenovateJson {
     ignoreDeps?: string[];
+    enabledManagers?: string[];
 }
 
 function getDependencyNames(pkg: PackageJson): string[] {
@@ -21,7 +22,7 @@ function getDependencyNames(pkg: PackageJson): string[] {
     ];
 }
 
-export function updateRenovateWithIgnoredDeps(
+export function updateRenovateConfig(
     renovateConfig: RenovateJson,
     packages: PackageJson[],
     templatePackageName: string,
@@ -54,6 +55,10 @@ export function updateRenovateWithIgnoredDeps(
     );
 
     renovateConfig.ignoreDeps = updated;
+
+    /* only npm packages are updated by renovate in the scaffolded library,
+     * everything else (e.g. github actions) is updated by the template */
+    renovateConfig.enabledManagers = ["npm"];
 
     return renovateConfig;
 }

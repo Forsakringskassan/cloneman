@@ -19,10 +19,12 @@ export interface BuildContext {
 export interface BuildTemplateResult {
     addParameter(key: string, definition?: Partial<Omit<Parameter, "key">>): void;
     readonly files: string[];
+    // @deprecated
     renovateIgnoreDependencies(): Promise<void>;
     replaceInFile(filePath: string, pattern: string | RegExp, replacement: string | ((match: string, ...args: string[]) => string)): Promise<void>;
     replaceInFile(filePath: string, matcher: RegExp, pattern: string | RegExp, replacement: string | ((match: string, ...args: string[]) => string)): Promise<void>;
     updateJson(this: void, filePath: string, content: unknown): Promise<void>;
+    updateRenovateConfig(): Promise<void>;
     writeFile(filePath: string, content: string): Promise<void>;
 }
 
