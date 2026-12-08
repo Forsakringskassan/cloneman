@@ -3,10 +3,10 @@ import { type TemplateConfig } from "../../config";
 import { type PackageJson } from "../../utils";
 import {
     type RenovateJson,
-    updateRenovateWithIgnoredDeps,
-} from "./update-renovate-with-ignored-deps";
+    updateRenovateConfig,
+} from "./update-renovate-config";
 
-describe("updateRenovateWithIgnoredDeps", () => {
+describe("updateRenovateConfig", () => {
     it("should append dependency names except package name", () => {
         expect.hasAssertions();
 
@@ -24,16 +24,17 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["@aws-sdk/client-dynamodb", "@aws-sdk/client-s3"],
-        });
+        expect(result.ignoreDeps).toEqual([
+            "@aws-sdk/client-dynamodb",
+            "@aws-sdk/client-s3",
+        ]);
     });
 
     it("should include managed dependencies", () => {
@@ -49,16 +50,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["awesome-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual(["awesome-dependency"]);
     });
 
     it("should include managed devDependencies", () => {
@@ -74,16 +73,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["awesome-dev-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual(["awesome-dev-dependency"]);
     });
 
     it("should include managed peerDependencies", () => {
@@ -99,16 +96,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["awesome-peer-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual(["awesome-peer-dependency"]);
     });
 
     it("should exclude dependencies configured to be ignored", () => {
@@ -127,16 +122,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
             ignoredDependencies: ["ignored-dependency"],
         };
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["awesome-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual(["awesome-dependency"]);
     });
 
     it("should exclude patterns configured to be ignored", () => {
@@ -156,16 +149,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
             ignoredDependencies: ["@example/*"],
         };
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["awesome-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual(["awesome-dependency"]);
     });
 
     it("should not exclude dependencies matching a negation pattern in ignoredDependencies", () => {
@@ -185,16 +176,17 @@ describe("updateRenovateWithIgnoredDeps", () => {
             ignoredDependencies: ["@example/*", "!@example/bar"],
         };
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["@example/bar", "awesome-dependency"],
-        });
+        expect(result.ignoreDeps).toEqual([
+            "@example/bar",
+            "awesome-dependency",
+        ]);
     });
 
     it("should keep existing ignoreDeps and append new ones", () => {
@@ -212,16 +204,14 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: ["existing-dep", "new-dep"],
-        });
+        expect(result.ignoreDeps).toEqual(["existing-dep", "new-dep"]);
     });
 
     it("should handle package without dependencies", () => {
@@ -234,22 +224,20 @@ describe("updateRenovateWithIgnoredDeps", () => {
         };
         const templateConfig: TemplateConfig = {};
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             renovateConfig,
             [pkg],
             "my-template",
             templateConfig,
         );
 
-        expect(result).toEqual({
-            ignoreDeps: [],
-        });
+        expect(result.ignoreDeps).toEqual([]);
     });
 
     it("should consider all given package.json files", () => {
         expect.hasAssertions();
 
-        const result = updateRenovateWithIgnoredDeps(
+        const result = updateRenovateConfig(
             {},
             [
                 { name: "a", version: "1.0.0", dependencies: { foo: "1" } },
@@ -260,6 +248,6 @@ describe("updateRenovateWithIgnoredDeps", () => {
             {},
         );
 
-        expect(result).toEqual({ ignoreDeps: ["bar", "foo"] });
+        expect(result.ignoreDeps).toEqual(["bar", "foo"]);
     });
 });

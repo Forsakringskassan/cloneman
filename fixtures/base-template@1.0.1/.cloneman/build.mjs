@@ -9,5 +9,5 @@ export default async (context) => {
         managedFiles: ["managed.txt"],
         ignoredDependencies: ["@forsakringskassan/lib-used-by-templates"],
     });
-    await template.renovateIgnoreDependencies();
+    await template.updateRenovateConfig();
 };

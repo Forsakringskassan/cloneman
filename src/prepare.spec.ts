@@ -265,6 +265,9 @@ describe("prepare base template", () => {
 
         expect(renovateJson).toMatchInlineSnapshot(`
           {
+            "enabledManagers": [
+              "npm",
+            ],
             "extends": [
               "local>forsakringskassan/renovate-config",
             ],

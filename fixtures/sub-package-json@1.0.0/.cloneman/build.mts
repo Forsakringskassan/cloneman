@@ -6,5 +6,5 @@ export default async ({ buildTemplate }: BuildContext): Promise<void> => {
         managedFiles: ["docs/package.json", "renovate.json"],
         ignoredDependencies: ["@forsakringskassan/application-owned"],
     });
-    await template.renovateIgnoreDependencies();
+    await template.updateRenovateConfig();
 };

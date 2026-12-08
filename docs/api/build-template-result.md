@@ -9,6 +9,7 @@ interface BuildTemplateResult {
         key: string,
         definition?: Partial<Omit<Parameter, "key">>,
     ): void;
+    /** @deprecated Use updateRenovateConfig() instead */
     renovateIgnoreDependencies(): Promise<void>;
     replaceInFile(
         filePath: string,
@@ -22,6 +23,7 @@ interface BuildTemplateResult {
         replacement: string | ((match: string, ...args: string[]) => string),
     ): Promise<void>;
     updateJson(this: void, filePath: string, content: unknown): Promise<void>;
+    updateRenovateConfig(): Promise<void>;
     writeFile(filePath: string, content: string): Promise<void>;
 }
 ```
@@ -98,28 +100,7 @@ template.addParameter("repository", {
 
 ## renovateIgnoreDependencies method
 
-Appends template-specific dependencies to the `ignoreDeps` array in the template's `renovate.json`, so Renovate ignores template-managed dependencies.
-
-**Syntax**
-
-```js
-template.renovateIgnoreDependencies();
-```
-
-**Parameters**
-
-This method has no parameters.
-
-**Return value**
-
-A promise resolved when `renovate.json` has been updated.
-
-**Example:**
-
-```ts
-const template = await buildTemplate(pkg.name, config);
-await template.renovateIgnoreDependencies();
-```
+**Deprecated:** use [`updateRenovateConfig`](#updaterenovateconfig-method) instead.
 
 ## replaceInFile method
 
@@ -198,6 +179,36 @@ await template.updateJson("package.json", {
         extends: ["awesome-preset"],
     },
 });
+```
+
+## updateRenovateConfig method
+
+Updates `ignoreDeps` and `enabledManagers` in `renovate.json`, so that Renovate ignores dependencies both from NPM and Github Actions.
+
+Appends template-specific dependencies to the `ignoreDeps` array, so Renovate ignores template-managed dependencies.
+
+Sets `enabledManagers` to `["npm"]` so Renovate only updates npm packages in scaffolded libraries.
+Updates of everything else (such as GitHub Actions) are only made in the template.
+
+**Syntax**
+
+```js
+template.updateRenovateConfig();
+```
+
+**Parameters**
+
+This method has no parameters.
+
+**Return value**
+
+A promise resolved when `renovate.json` has been updated.
+
+**Example:**
+
+```ts
+const template = await buildTemplate(pkg.name, config);
+await template.updateRenovateConfig();
 ```
 
 ## writeFile method

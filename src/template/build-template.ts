@@ -25,7 +25,7 @@ import {
     copyFiles,
     createclonemanPackageJson,
     prepareTemplatePackageJson,
-    updateRenovateWithIgnoredDeps,
+    updateRenovateConfig,
 } from "./utils";
 import { formatWithPrettier } from "./utils/format-with-prettier";
 import { writeFile } from "./write-file";
@@ -137,7 +137,19 @@ export interface BuildTemplateResult {
     updateJson(this: void, filePath: string, content: unknown): Promise<void>;
 
     /**
+     * Updates `ignoreDeps` and `enabledManagers` in `renovate.json`, so that Renovate
+     * ignores dependencies both from NPM and Github Actions.
+     *
+     * @public
+     * @since %version%
+     * @returns A promise resolved when "renovate.json" has been updated.
+     */
+    updateRenovateConfig(): Promise<void>;
+
+    /**
      * Append template specific dependencies to the "ignoreDeps" array in the template's "renovate.json".
+     *
+     * @deprecated Use {@link BuildTemplateResult.updateRenovateConfig} instead.
      */
     renovateIgnoreDependencies(): Promise<void>;
 
@@ -304,8 +316,17 @@ export async function buildTemplate(options: {
             });
         },
         updateJson: updateJson.bind(undefined, { filesDir }),
+        updateRenovateConfig() {
+            return writeRenovateConfig(
+                massagedTemplatePackageJson,
+                clonemanPackageJson.name,
+                templateConfig,
+                filesDir,
+                managedFiles,
+            );
+        },
         renovateIgnoreDependencies() {
-            return renovateIgnoreDependencies(
+            return writeRenovateConfig(
                 massagedTemplatePackageJson,
                 clonemanPackageJson.name,
                 templateConfig,
@@ -326,7 +347,7 @@ async function prepareFolders(
     await fs.mkdir(filesDir, { recursive: true });
 }
 
-async function renovateIgnoreDependencies(
+async function writeRenovateConfig(
     rootPackageJson: PackageJson,
     templatePackageName: string,
     templateConfig: TemplateConfig,
@@ -346,7 +367,7 @@ async function renovateIgnoreDependencies(
     const nestedPackagesContent = nestedPackageJsons.map(
         (it) => it.packageJson,
     );
-    const newConfig = updateRenovateWithIgnoredDeps(
+    const newConfig = updateRenovateConfig(
         renovateConfig,
         [rootPackageJson, ...nestedPackagesContent],
         templatePackageName,
