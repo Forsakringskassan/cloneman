@@ -89,6 +89,23 @@ export function createInstallContext(options: {
         readJsonFile<T>(filePath: string) {
             return readJsonFile<T>(path.join(targetDir, filePath));
         },
+        async renameExtension(pattern, extension) {
+            const entries = await Array.fromAsync(
+                fs.glob(pattern, { cwd: targetDir, withFileTypes: true }),
+            );
+            for (const entry of entries) {
+                if (!entry.isFile()) {
+                    continue;
+                }
+                const oldPath = path.join(entry.parentPath, entry.name);
+                const newPath =
+                    oldPath.slice(
+                        0,
+                        oldPath.length - path.extname(oldPath).length,
+                    ) + extension;
+                await fs.rename(oldPath, newPath);
+            }
+        },
         async renameFile(oldPath: string, newPath: string, userOptions) {
             const defaultOptions = { graceful: false };
             const options = { ...defaultOptions, ...userOptions };

@@ -48,6 +48,7 @@ export interface InstallContext {
     readJsonFile(filePath: "package.json"): Promise<PackageJson>;
     readJsonFile<T = unknown>(filePath: string): Promise<T>;
     readonly relativeTargetDir: string;
+    renameExtension(pattern: string, extension: string): Promise<void>;
     renameFile(oldPath: string, newPath: string, options?: RenameFileOptions): Promise<void>;
     replaceInFile(filePath: string, pattern: string | RegExp, replacement: string | ((match: string, ...args: string[]) => string), options?: ReplaceInFileOptions): Promise<void>;
     replaceInFile(filePath: string, matcher: RegExp, pattern: string | RegExp, replacement: string | ((match: string, ...args: string[]) => string), options?: ReplaceInFileOptions): Promise<void>;

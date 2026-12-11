@@ -20,6 +20,7 @@ interface InstallContext {
     readFile(filePath: string): Promise<string>;
     readJsonFile(filePath: "package.json"): Promise<PackageJson>;
     readJsonFile<T = unknown>(filePath: string): Promise<T>;
+    renameExtension(pattern: string, extension: string): Promise<void>;
     renameFile(
         oldPath: string,
         newPath: string,
@@ -352,6 +353,41 @@ A promise resolved with the parsed file content as `T`.
 const packageJson = await context.readJsonFile("package.json");
 console.log(packageJson.name);
 ```
+
+## renameExtension method
+
+Renames the final extension of each file matching a glob.
+Directories are ignored, and a glob with no matches does nothing.
+
+> [!CAUTION]
+> Existing destination files may be overwritten.
+
+**Syntax**
+
+```js
+context.renameExtension(pattern, extension);
+```
+
+**Parameters**
+
+: `pattern: string`
+Glob relative to the application root.
+
+: `extension: string`
+New extension, including the leading dot.
+
+**Return value**
+
+A promise resolved when all matching files have been renamed.
+The promise rejects if a rename fails.
+
+**Example:**
+
+```ts
+await context.renameExtension("src/*.mts", ".ts");
+```
+
+For example, `src/main.mts` is renamed to `src/main.ts`.
 
 ## renameFile method
 

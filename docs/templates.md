@@ -204,6 +204,7 @@ The install context contains:
 - `getParameter(key)` - returns the value of a declared parameter (see [Parameters](#parameters)).
 - `readFile(filePath)` - a helper function to read a file.
 - `readJsonFile(filePath)` - a helper function to read a json file.
+- `renameExtension(pattern, extension)` - renames the extension of files matching a glob, for example `renameExtension("src/*.mts", ".ts")`.
 - `renameFile(oldFilePath, newFilePath, options)` - a helper function to rename a file.
     - Set `options.graceful` to `true` to suppress errors if the rename fails.
 - `replaceInFile(filepath, [matcher], pattern, replacement, options?)` - a helper to replace lines in files.

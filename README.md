@@ -90,3 +90,11 @@ Get a list of parameters for a specific template:
 ## Creating and managing templates
 
 See [docs/templates.md](docs/templates.md) for more information.
+
+Install hooks can rename file extensions using a glob:
+
+```ts
+await context.renameExtension("src/*.mts", ".ts");
+```
+
+See the [install context reference](docs/api/install-context.md#renameextension-method) for details.

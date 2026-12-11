@@ -210,6 +210,24 @@ export interface InstallContext {
     readJsonFile<T = unknown>(filePath: string): Promise<T>;
 
     /**
+     * Renames the extension of each file matching a glob.
+     * Directories are ignored and a glob with no matches does nothing.
+     * Existing destination files may be overwritten.
+     *
+     * @public
+     * @param pattern - Glob relative to the application root.
+     * @param extension - New extension, including the leading dot.
+     * @returns A promise resolved when all matching files have been renamed.
+     *
+     * @example
+     *
+     * ```ts
+     * await context.renameExtension("src/*.mts", ".ts");
+     * ```
+     */
+    renameExtension(pattern: string, extension: string): Promise<void>;
+
+    /**
      * Renames a file in the application.
      *
      * @public
