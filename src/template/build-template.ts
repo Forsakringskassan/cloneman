@@ -141,7 +141,7 @@ export interface BuildTemplateResult {
      * ignores dependencies both from NPM and Github Actions.
      *
      * @public
-     * @since %version%
+     * @since v1.33.0
      * @returns A promise resolved when "renovate.json" has been updated.
      */
     updateRenovateConfig(): Promise<void>;

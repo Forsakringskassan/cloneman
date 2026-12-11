@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [1.33.0](https://github.com/Forsakringskassan/cloneman/compare/v1.32.1...v1.33.0) (2026-12-11)
+
+### Features
+
+* **deps:** update dependency tar to v8 [security] ([889a33d](https://github.com/Forsakringskassan/cloneman/commit/889a33dd5421bba7d68a22aa344e62661598e265))
+* target renovate should ignore github actions ([05a013b](https://github.com/Forsakringskassan/cloneman/commit/05a013b2e07d6c33ffce05c5a3d9a62dff004f21))
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8.0.4 ([731f1eb](https://github.com/Forsakringskassan/cloneman/commit/731f1eb770bb1784c4362a32c69593a994cc51e2))
+* **deps:** update dependency tar to v8.0.5 ([8346406](https://github.com/Forsakringskassan/cloneman/commit/83464062bde8c10660e362ecec2b5e927db1b4d2))
+* **deps:** update dependency tar to v8.1.0 ([237b7b5](https://github.com/Forsakringskassan/cloneman/commit/237b7b5d1e08754327b311c1a6a91fe41b69ef9d))
+* **deps:** update dependency tar to v8.1.2 ([543394d](https://github.com/Forsakringskassan/cloneman/commit/543394d83a89705e0b5742e5a66491c8f8176bf6))
+* **deps:** update dependency tar to v8.1.3 ([e87c98c](https://github.com/Forsakringskassan/cloneman/commit/e87c98ccaf9bb88de5ed49d863a55ad55c7b60d6))
+* **deps:** update dependency tar to v8.1.5 ([ff967ed](https://github.com/Forsakringskassan/cloneman/commit/ff967ed0a2b14017cbd50af0310882c38446837f))
+
 ## [1.32.1](https://github.com/Forsakringskassan/cloneman/compare/v1.32.0...v1.32.1) (2026-12-04)
 
 ### Bug Fixes
