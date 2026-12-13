@@ -1,5 +1,6 @@
 import readline from "node:readline";
 import { styleText } from "node:util";
+import { UserError } from "../errors/user-error";
 import { type Parameter } from "../types";
 
 /**
@@ -51,7 +52,11 @@ export async function promptParameter(
         output: process.stdout,
     });
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
+        rl.on("SIGINT", () => {
+            rl.close();
+            reject(new UserError("Aborting"));
+        });
         rl.question(promptText(parameter, defaultValue), (answer) => {
             rl.close();
             if (answer === "" && defaultValue !== undefined) {
