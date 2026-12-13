@@ -27,7 +27,7 @@ export default [
 
     {
         name: "Allow console statements in CLI",
-        files: ["src/**/*.ts", "bin/**/*.mjs"],
+        files: ["src/cli/**/*.ts", "bin/**/*.mjs"],
         rules: {
             "no-console": "off",
         },

@@ -49,7 +49,5 @@ export async function parseTarball(buffer: Buffer): Promise<TarballContents> {
         throw new Error("Could not find files/package.json in tarball");
     }
 
-    console.log({ tarballPackageJson, tmplPackageJson, files });
-
     return { tarballPackageJson, tmplPackageJson, files };
 }
