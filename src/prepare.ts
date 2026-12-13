@@ -67,6 +67,7 @@ export async function prepare(
     } catch (err) {
         stream.end();
         const output = await text(stream);
+        /* eslint-disable-next-line no-console -- expected to log */
         console.error(`Failed to run build script at "${buildFile}":`, output);
         throw err;
     }

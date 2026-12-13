@@ -63,7 +63,6 @@ async function startVerdaccio(): Promise<Server> {
             const addr = server.address() as AddressInfo;
             registryHost = `${addr.address}:${addr.port}`;
             registryUrl = `http://${registryHost}`;
-            console.log({ registryHost, registryUrl });
             userEnv.NPM_CONFIG_REGISTRY = registryUrl;
             authEnv.NPM_CONFIG_REGISTRY = registryUrl;
             resolve(server);

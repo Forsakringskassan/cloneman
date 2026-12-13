@@ -60,6 +60,7 @@ export async function verify(options: {
             throw error;
         }
 
+        /* eslint-disable-next-line no-console -- expected to log */
         console.error(error.prettyMessage());
     }
 }

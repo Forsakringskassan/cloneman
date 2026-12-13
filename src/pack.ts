@@ -51,6 +51,7 @@ export async function pack(options: {
             path.join(cwd, fileName),
         );
     } catch (err) {
+        /* eslint-disable-next-line no-console -- expected to log */
         console.error("Failed to pack template:", err);
         throw err;
     }

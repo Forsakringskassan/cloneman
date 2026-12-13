@@ -24,6 +24,7 @@ export async function publish(options: {
         }
         await spawn("npm", args, { cwd, env });
     } catch (err) {
+        /* eslint-disable-next-line no-console -- expected to log */
         console.error("Failed to publish template:", err);
         throw err;
     }
