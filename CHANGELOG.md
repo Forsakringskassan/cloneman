@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [1.33.1](https://github.com/Forsakringskassan/cloneman/compare/v1.33.0...v1.33.1) (2026-12-14)
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8.1.7 ([7e1cd1e](https://github.com/Forsakringskassan/cloneman/commit/7e1cd1eee24d579377d363b284ce4d36c5ddf7a1))
+* **deps:** update dependency yargs to v18.2.1 ([edbad54](https://github.com/Forsakringskassan/cloneman/commit/edbad542627d768487af6a78fb976ba506639c73))
+* remove accidental debug log ([8213c60](https://github.com/Forsakringskassan/cloneman/commit/8213c60ab08bc387202b218bf90383c83d9af0d1))
+
 ## [1.33.0](https://github.com/Forsakringskassan/cloneman/compare/v1.32.1...v1.33.0) (2026-12-11)
 
 ### Features
