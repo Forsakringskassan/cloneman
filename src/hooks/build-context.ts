@@ -40,6 +40,32 @@ export interface BuildContext {
     readonly logger: Console;
 
     /**
+     * The template package name, as given by the `name` field in the
+     * template's `package.json`.
+     *
+     * The value is read from disk each time the build hook runs. Use it
+     * instead of importing `package.json` in the build script: a module
+     * import is cached and can contain a stale value.
+     *
+     * @since %version%
+     */
+    readonly name: string;
+
+    /**
+     * The template package version, as given by the `version` field in the
+     * template's `package.json`.
+     *
+     * The value is read from disk each time the build hook runs. Use it
+     * instead of importing `package.json` in the build script: a module
+     * import is cached and can contain a stale value, for example when
+     * semantic-release bumps the version between two calls to `prepare()` in
+     * the same process.
+     *
+     * @since %version%
+     */
+    readonly version: string;
+
+    /**
      * The output directory where files will be written.
      */
     readonly targetDir: string;
