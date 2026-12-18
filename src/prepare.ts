@@ -7,6 +7,7 @@ import { type Parameter } from "./types";
 import {
     getHookScriptPath,
     isTemplateFolder,
+    readPackageJson,
     runHook,
     updateJsonFile,
 } from "./utils";
@@ -39,17 +40,32 @@ export async function prepare(
     const parameters: Parameter[] = [];
 
     try {
+        /* read fresh on every call so the build hook sees the current version
+         * even if `package.json` changed since the last call (e.g. a version
+         * bump by semantic-release between two calls in the same process) */
+        const { name, version } = await readPackageJson(templateDir);
+        const requiredFields = Object.entries({ name, version });
+        for (const [field, value] of requiredFields) {
+            if (typeof value !== "string" || value === "") {
+                throw new Error(
+                    `"${templateDir}" is not a valid cloneman template (missing or invalid "${field}" in package.json)`,
+                );
+            }
+        }
+
         await runHook("build", hooksDir, {
-            buildTemplate(name, config) {
+            buildTemplate(publishName, config) {
                 return buildTemplate({
                     logger,
-                    name,
+                    name: publishName,
                     templateDir,
                     targetDir,
                     config: config ?? {},
                     parameters,
                 });
             },
+            name,
+            version,
             templateDir,
             targetDir,
             logger,

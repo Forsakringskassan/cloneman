@@ -11,8 +11,10 @@ export interface BuildContext {
     buildTemplate(this: void, name: string, config?: TemplateConfig): Promise<BuildTemplateResult>;
     buildTemplate(this: void, name: string, config: NormalizedTemplateConfig): Promise<BuildTemplateResult>;
     readonly logger: Console_2;
+    readonly name: string;
     readonly targetDir: string;
     readonly templateDir: string;
+    readonly version: string;
 }
 
 // @public (undocumented)

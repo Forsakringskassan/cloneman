@@ -5,8 +5,10 @@ The `context` parameter for build scripts in `.cloneman/build.mts`.
 ```ts
 interface BuildContext {
     readonly logger: Console;
+    readonly name: string;
     readonly targetDir: string;
     readonly templateDir: string;
+    readonly version: string;
     buildTemplate(
         this: void,
         name: string,
@@ -39,6 +41,24 @@ logger: Console;
 context.logger.info("Building template");
 ```
 
+## name property
+
+The template package name, from the `name` field in the template's `package.json`.
+
+The value is read from disk each time the build hook runs.
+
+**Value**
+
+```js
+name: string;
+```
+
+**Example:**
+
+```ts
+const template = await context.buildTemplate(context.name);
+```
+
 ## targetDir property
 
 The output directory where files are written.
@@ -69,6 +89,28 @@ templateDir: string;
 
 ```ts
 context.logger.info(context.templateDir);
+```
+
+## version property
+
+The template package version, from the `version` field in the template's `package.json`.
+
+The value is read from disk each time the build hook runs.
+Use it instead of importing `package.json` in the build script.
+A module import is cached, so it can have a stale value.
+For example, semantic-release bumps the version between two calls to `prepare()` in the same process.
+
+**Value**
+
+```js
+version: string;
+```
+
+**Example:**
+
+```ts
+const template = await context.buildTemplate(context.name);
+await template.writeFile("VERSION", context.version);
 ```
 
 ## buildTemplate method

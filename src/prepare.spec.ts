@@ -1,6 +1,14 @@
 import fs, { readFile } from "node:fs/promises";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    onTestFinished,
+    vi,
+} from "vitest";
 import { prepare } from "./prepare";
 import { createManagedFilesHash } from "./template/utils";
 import {
@@ -399,6 +407,74 @@ describe("updateJson()", () => {
             });
         });
     });
+});
+
+describe("build context", () => {
+    it("should provide template name and version", async () => {
+        expect.assertions(1);
+        await withFixture("build-context-template", async (fixture) => {
+            await prepare(fixture, targetDir);
+            const content = await readFile(
+                path.join(targetDir, "files", "version.txt"),
+                "utf8",
+            );
+            expect(content).toBe(
+                "@forsakringskassan/build-context-template@1.0.0",
+            );
+        });
+    });
+
+    it("should read version from package.json on each call", async () => {
+        expect.assertions(2);
+        await withFixture("build-context-template", async (fixture) => {
+            const versionFile = path.join(targetDir, "files", "version.txt");
+
+            await prepare(fixture, targetDir);
+            expect(await readFile(versionFile, "utf8")).toBe(
+                "@forsakringskassan/build-context-template@1.0.0",
+            );
+
+            /* simulate a version bump between two calls in the same process,
+             * like semantic-release does between `verifyConditions` and
+             * `publish` */
+            const pkgJsonPath = path.join(fixture, "package.json");
+            const pkg = await readJsonFile<PackageJson>(pkgJsonPath);
+            await fs.writeFile(
+                pkgJsonPath,
+                JSON.stringify({ ...pkg, version: "1.1.0" }, null, 2),
+            );
+            await rmDir(targetDir);
+
+            await prepare(fixture, targetDir);
+            expect(await readFile(versionFile, "utf8")).toBe(
+                "@forsakringskassan/build-context-template@1.1.0",
+            );
+        });
+    });
+
+    it.each(["name", "version"])(
+        "should throw error if %s is missing in package.json",
+        async (field) => {
+            expect.assertions(1);
+            const spy = vi
+                .spyOn(console, "error")
+                .mockImplementation(() => undefined);
+            onTestFinished(() => {
+                spy.mockRestore();
+            });
+            await withFixture("build-context-template", async (fixture) => {
+                const pkgJsonPath = path.join(fixture, "package.json");
+                const pkg = await readJsonFile<PackageJson>(pkgJsonPath);
+                await fs.writeFile(
+                    pkgJsonPath,
+                    JSON.stringify({ ...pkg, [field]: undefined }, null, 2),
+                );
+                await expect(prepare(fixture, targetDir)).rejects.toThrow(
+                    `missing or invalid "${field}" in package.json`,
+                );
+            });
+        },
+    );
 });
 
 describe("writeFile()", () => {

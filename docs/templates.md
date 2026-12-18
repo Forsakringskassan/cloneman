@@ -52,8 +52,14 @@ The build context contains:
 
 - `buildTemplate()` - the primary function to build the cloneman template.
 - `logger` - a `Console` object to log additional information to the user.
+- `name` - the template package name from `package.json`.
 - `targetDir` - the output directory where files will be written.
 - `templateDir` - the template directory, typically the root directory of the template repository.
+- `version` - the template package version from `package.json`.
+
+> [!TIP]
+> To embed the template version in generated files, use `context.version` rather than importing `package.json`.
+> Imported modules are cached, so the imported version can be stale when `prepare()` runs more than once in the same process (for example during a semantic-release release).
 
 If further processing is needed the `buildTemplate` function returns a template object:
 
