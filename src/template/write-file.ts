@@ -1,5 +1,5 @@
 import { writeFile as nodeWriteFile } from "node:fs/promises";
-import { join } from "node:path";
+import { resolveTemplateFilePath } from "./utils/resolve-template-file-path";
 
 export interface WriteFileContext {
     readonly filesDir: string;
@@ -13,5 +13,8 @@ export async function writeFile(
     filePath: string,
     content: string,
 ): Promise<void> {
-    await nodeWriteFile(join(context.filesDir, filePath), content);
+    await nodeWriteFile(
+        resolveTemplateFilePath(context.filesDir, filePath),
+        content,
+    );
 }

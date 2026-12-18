@@ -525,6 +525,40 @@ describe("writeFile()", () => {
     });
 });
 
+describe("build helpers with dot-folders", () => {
+    it("should map dot-folders to their stored name", async () => {
+        expect.assertions(4);
+        await withFixture(
+            "build-helpers-dot-folder-template",
+            async (fixture) => {
+                await prepare(fixture, targetDir);
+                const filesDir = path.join(targetDir, "files");
+
+                const workflow = await readFile(
+                    path.join(filesDir, "_github", "workflows", "build.yml"),
+                    "utf8",
+                );
+                expect(workflow).toContain("run: bar");
+
+                const settings = await readJsonFile(
+                    path.join(filesDir, "_config", "settings.json"),
+                );
+                expect(settings).toEqual({ foo: "updated value" });
+
+                const codeowners = await readFile(
+                    path.join(filesDir, "_github", "CODEOWNERS"),
+                    "utf8",
+                );
+                expect(codeowners).toBe("* @example\n");
+
+                await expect(
+                    fs.stat(path.join(filesDir, ".github")),
+                ).rejects.toThrow("ENOENT");
+            },
+        );
+    });
+});
+
 describe("build script", () => {
     it("should handle build script with default export", async () => {
         expect.assertions(1);
