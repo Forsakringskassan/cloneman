@@ -526,12 +526,12 @@ describe("writeFile()", () => {
 });
 
 describe("build helpers with dot-folders", () => {
-    it("should map dot-folders to their stored name", async () => {
-        expect.assertions(4);
+    it("should resolve paths relative to the application root", async () => {
+        expect.assertions(6);
         await withFixture(
             "build-helpers-dot-folder-template",
             async (fixture) => {
-                await prepare(fixture, targetDir);
+                const { output } = await prepare(fixture, targetDir);
                 const filesDir = path.join(targetDir, "files");
 
                 const workflow = await readFile(
@@ -539,6 +539,15 @@ describe("build helpers with dot-folders", () => {
                     "utf8",
                 );
                 expect(workflow).toContain("run: bar");
+
+                const legacy = await readFile(
+                    path.join(filesDir, "legacy.txt"),
+                    "utf8",
+                );
+                expect(legacy.trimEnd()).toBe("legacy bar");
+                expect(output).toContain(
+                    'replaceInFile("files/legacy.txt"): paths prefixed with "files/" are deprecated',
+                );
 
                 const settings = await readJsonFile(
                     path.join(filesDir, "_config", "settings.json"),
@@ -552,7 +561,7 @@ describe("build helpers with dot-folders", () => {
                 expect(codeowners).toBe("* @example\n");
 
                 await expect(
-                    fs.stat(path.join(filesDir, ".github")),
+                    fs.stat(path.join(targetDir, ".github")),
                 ).rejects.toThrow("ENOENT");
             },
         );

@@ -44,4 +44,24 @@ describe("resolveTemplateFilePath", () => {
         const result = resolveTemplateFilePath(filesDir, "./.github/foo.yml");
         expect(result).toBe(path.join(filesDir, "_github", "foo.yml"));
     });
+
+    it.runIf(path.sep === "\\")("handles native separators on windows", () => {
+        expect.assertions(1);
+        const result = resolveTemplateFilePath(
+            filesDir,
+            ".github\\workflows\\build.yml",
+        );
+        expect(result).toBe(
+            path.join(filesDir, "_github", "workflows", "build.yml"),
+        );
+    });
+
+    it.runIf(path.sep === "/")(
+        "preserves backslash in filenames on posix",
+        () => {
+            expect.assertions(1);
+            const result = resolveTemplateFilePath(filesDir, "a\\b.txt");
+            expect(result).toBe(path.join(filesDir, "a\\b.txt"));
+        },
+    );
 });

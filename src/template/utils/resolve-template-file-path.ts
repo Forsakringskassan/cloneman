@@ -15,6 +15,9 @@ export function resolveTemplateFilePath(
     filesDir: string,
     filePath: string,
 ): string {
-    const normalized = path.posix.normalize(filePath.replaceAll("\\", "/"));
+    /* only treat backslash as a separator on platforms where it is one, on
+     * POSIX it is a valid filename character */
+    const separated = filePath.split(path.sep).join("/");
+    const normalized = path.posix.normalize(separated);
     return path.join(filesDir, getStoredFileName(normalized));
 }

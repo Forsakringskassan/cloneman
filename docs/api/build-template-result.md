@@ -160,7 +160,7 @@ template.updateJson(filePath, content);
 **Parameters**
 
 : `filePath: string`
-Path relative to the template root.
+Path relative to the application root.
 
 : `content: unknown`
 Content to add to the existing JSON.
@@ -224,7 +224,7 @@ template.writeFile(filePath, content);
 **Parameters**
 
 : `filePath: string`
-Path relative to the template root.
+Path relative to the application root.
 
 : `content: string`
 Content to write to the file.
