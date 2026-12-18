@@ -25,6 +25,7 @@ import {
     copyFiles,
     createclonemanPackageJson,
     prepareTemplatePackageJson,
+    resolveTemplateFilePath,
     updateRenovateConfig,
 } from "./utils";
 import { formatWithPrettier } from "./utils/format-with-prettier";
@@ -130,7 +131,7 @@ export interface BuildTemplateResult {
      *
      * @public
      * @since v1.5.0
-     * @param filePath - Path relative to the template root.
+     * @param filePath - Path relative to application root.
      * @param content - Content to add to the existing JSON.
      * @returns A promise resolved when the updated file has been written.
      */
@@ -163,7 +164,7 @@ export interface BuildTemplateResult {
      *
      * @public
      * @since v1.8.0
-     * @param filePath - Path relative to the template root.
+     * @param filePath - Path relative to application root.
      * @param content - Content to write to the file.
      * @returns A promise resolved when the file has been written.
      */
@@ -290,7 +291,7 @@ export async function buildTemplate(options: {
                 ...definition,
             });
         },
-        replaceInFile(
+        async replaceInFile(
             filePath: string,
             ...args:
                 | [
@@ -309,7 +310,13 @@ export async function buildTemplate(options: {
         ) {
             const [match, pattern, replacement] =
                 args.length === 3 ? args : [undefined, ...args];
-            return replaceInFile(path.join(targetDir, filePath), {
+            const resolvedPath = await resolveReplaceInFilePath(
+                logger,
+                targetDir,
+                filesDir,
+                filePath,
+            );
+            return replaceInFile(resolvedPath, {
                 match,
                 pattern,
                 replacement,
@@ -337,6 +344,46 @@ export async function buildTemplate(options: {
         writeFile: writeFile.bind(undefined, { filesDir }),
         files,
     };
+}
+
+/**
+ * Resolves the path for `replaceInFile`. Paths are relative to the application
+ * root but older versions resolved them relative to the build target directory,
+ * so callers had to pass `files/...`. That form still works but is deprecated.
+ */
+async function resolveReplaceInFilePath(
+    logger: Console,
+    targetDir: string,
+    filesDir: string,
+    filePath: string,
+): Promise<string> {
+    const resolved = resolveTemplateFilePath(filesDir, filePath);
+    if (await exists(resolved)) {
+        return resolved;
+    }
+
+    const legacy = path.join(targetDir, filePath);
+    const isLegacyPath = path
+        .normalize(filePath)
+        .startsWith(`files${path.sep}`);
+    if (isLegacyPath && (await exists(legacy))) {
+        const suggested = path.relative("files", filePath);
+        logger.warn(
+            `replaceInFile("${filePath}"): paths prefixed with "files/" are deprecated, use a path relative to the application root instead (e.g. "${suggested}").`,
+        );
+        return legacy;
+    }
+
+    return resolved;
+}
+
+async function exists(filePath: string): Promise<boolean> {
+    try {
+        await fs.access(filePath);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 async function prepareFolders(
