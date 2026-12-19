@@ -1,5 +1,5 @@
-import path from "node:path";
 import { updateJsonFile } from "../utils";
+import { resolveTemplateFilePath } from "./utils/resolve-template-file-path";
 
 export interface UpdateJsonContext {
     readonly filesDir: string;
@@ -14,5 +14,5 @@ export function updateJson(
     content: object,
 ): Promise<void> {
     const { filesDir } = context;
-    return updateJsonFile(path.join(filesDir, filePath), content);
+    return updateJsonFile(resolveTemplateFilePath(filesDir, filePath), content);
 }
