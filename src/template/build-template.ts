@@ -25,6 +25,7 @@ import {
     copyFiles,
     createclonemanPackageJson,
     prepareTemplatePackageJson,
+    resolveTemplateFilePath,
     updateRenovateConfig,
 } from "./utils";
 import { formatWithPrettier } from "./utils/format-with-prettier";
@@ -290,7 +291,7 @@ export async function buildTemplate(options: {
                 ...definition,
             });
         },
-        replaceInFile(
+        async replaceInFile(
             filePath: string,
             ...args:
                 | [
@@ -309,7 +310,7 @@ export async function buildTemplate(options: {
         ) {
             const [match, pattern, replacement] =
                 args.length === 3 ? args : [undefined, ...args];
-            return replaceInFile(path.join(targetDir, filePath), {
+            return replaceInFile(resolveTemplateFilePath(targetDir, filePath), {
                 match,
                 pattern,
                 replacement,
