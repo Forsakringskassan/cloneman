@@ -47,7 +47,7 @@ export interface BuildContext {
      * instead of importing `package.json` in the build script: a module
      * import is cached and can contain a stale value.
      *
-     * @since %version%
+     * @since v1.34.0
      */
     readonly name: string;
 
@@ -61,7 +61,7 @@ export interface BuildContext {
      * semantic-release bumps the version between two calls to `prepare()` in
      * the same process.
      *
-     * @since %version%
+     * @since v1.34.0
      */
     readonly version: string;
 

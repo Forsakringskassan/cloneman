@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [1.34.0](https://github.com/Forsakringskassan/cloneman/compare/v1.33.2...v1.34.0) (2026-12-20)
+
+### Features
+
+* **deps:** update dependency detect-indent to v8 ([3a05527](https://github.com/Forsakringskassan/cloneman/commit/3a05527a006a97b1cdd4c3762c8aa8eeaedcf934))
+* expose template `name` and `version` in `BuildContext` ([c09a413](https://github.com/Forsakringskassan/cloneman/commit/c09a41310de371db54db07ece792e2cd977e3ea6)), closes [#243](https://github.com/Forsakringskassan/cloneman/issues/243)
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8.1.9 ([#249](https://github.com/Forsakringskassan/cloneman/issues/249)) ([5f545a7](https://github.com/Forsakringskassan/cloneman/commit/5f545a7490be9727996372e13d1ddd482f91eafb))
+* map dot-folders to stored name in build helpers ([091febb](https://github.com/Forsakringskassan/cloneman/commit/091febb86986381b621d36ac313ccd8c1760f2e4)), closes [#242](https://github.com/Forsakringskassan/cloneman/issues/242)
+
 ## [1.33.2](https://github.com/Forsakringskassan/cloneman/compare/v1.33.1...v1.33.2) (2026-12-18)
 
 ### Bug Fixes
