@@ -20,7 +20,7 @@ export async function fetchTarball(
         throw new FetchTarballError(
             templatePackage,
             tarballUrl,
-            response.status.toString(),
+            String(response.status),
             response.statusText,
         );
     }

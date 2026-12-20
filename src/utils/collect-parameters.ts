@@ -61,11 +61,10 @@ export async function collectParameters(
         const { key, defaultValue } = definition;
 
         /* overrides are used as-is */
-        if (overrides.has(key)) {
-            /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- we just checked it with Map.has() */
-            const value = overrides.get(key)!;
-            validateParameter(definition, value);
-            result.set(key, value);
+        const overrideValue = overrides.get(key);
+        if (overrideValue !== undefined) {
+            validateParameter(definition, overrideValue);
+            result.set(key, overrideValue);
             continue;
         }
 

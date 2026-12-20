@@ -186,7 +186,7 @@ export async function update(options: {
     const {
         uninstallDependencies,
         ignoredDependencies,
-        parameters: parameterDefinitions,
+        parameters: parameterDefinitions = [],
     } = tarballPackageJson.cloneman;
 
     if (spinner) {
@@ -194,7 +194,7 @@ export async function update(options: {
     }
 
     const parameters = await collectParameters({
-        definitions: parameterDefinitions ?? [],
+        definitions: parameterDefinitions,
         existing: new Map(Object.entries(cloneman.parameters ?? {})),
         overrides: cliParameters,
         interactive: process.stdin.isTTY,
