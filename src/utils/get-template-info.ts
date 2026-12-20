@@ -45,7 +45,7 @@ export async function getTemplateInfo(
         hooksDir,
         boilerplateFiles,
         managedFiles,
-        parameters,
+        parameters = [],
     } = JSON.parse(getInfo.stdout) as {
         fileHash: string;
         filesDir: string;
@@ -60,6 +60,6 @@ export async function getTemplateInfo(
         hooksDir: hooksDir ?? null,
         boilerplateFiles,
         managedFiles,
-        parameters: parameters ?? [],
+        parameters,
     };
 }
