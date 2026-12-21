@@ -6,11 +6,7 @@ export default async ({ buildTemplate }: BuildContext): Promise<void> => {
         managedFiles: [".github/workflows/build.yml"],
     });
 
-    await template.replaceInFile(
-        "files/.github/workflows/build.yml",
-        /foo/g,
-        "bar",
-    );
+    await template.replaceInFile(".github/workflows/build.yml", /foo/g, "bar");
     await template.updateJson(".config/settings.json", {
         foo: "updated value",
     });
