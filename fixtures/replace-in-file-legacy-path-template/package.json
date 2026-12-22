@@ -1,0 +1,10 @@
+{
+  "name": "@forsakringskassan/replace-in-file-legacy-path-template",
+  "version": "1.0.0",
+  "private": true,
+  "files": [],
+  "dependencies": {},
+  "devDependencies": {
+    "cloneman": "."
+  }
+}

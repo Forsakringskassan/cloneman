@@ -559,6 +559,63 @@ describe("build helpers with dot-folders", () => {
     });
 });
 
+describe("replaceInFile() with deprecated files/ prefix", () => {
+    const fixtureName = "replace-in-file-legacy-path-template";
+
+    it("should resolve path relative to the template build directory", async () => {
+        expect.assertions(2);
+        await withFixture(fixtureName, async (fixture) => {
+            const { output } = await prepare(fixture, targetDir);
+            const filesDir = path.join(targetDir, "files");
+            const content = await readFile(
+                path.join(filesDir, "legacy.txt"),
+                "utf8",
+            );
+            expect(content.trimEnd()).toBe("legacy bar");
+            expect(output).toContain(
+                'replaceInFile("files/legacy.txt"): paths prefixed with "files/" are deprecated',
+            );
+        });
+    });
+
+    it("should map dot-folders to their stored name", async () => {
+        expect.assertions(2);
+        await withFixture(fixtureName, async (fixture) => {
+            const { output } = await prepare(fixture, targetDir);
+            const filesDir = path.join(targetDir, "files");
+            const content = await readFile(
+                path.join(filesDir, "_github", "workflows", "build.yml"),
+                "utf8",
+            );
+            expect(content).toContain("run: bar");
+            expect(output).toContain(
+                'replaceInFile("files/.github/workflows/build.yml"): paths prefixed with "files/" are deprecated',
+            );
+        });
+    });
+
+    it("should prefer application file and warn when both exist", async () => {
+        expect.assertions(3);
+        await withFixture(fixtureName, async (fixture) => {
+            const { output } = await prepare(fixture, targetDir);
+            const filesDir = path.join(targetDir, "files");
+            const application = await readFile(
+                path.join(filesDir, "files", "collision.txt"),
+                "utf8",
+            );
+            const legacy = await readFile(
+                path.join(filesDir, "collision.txt"),
+                "utf8",
+            );
+            expect(application.trimEnd()).toBe("application bar");
+            expect(legacy.trimEnd()).toBe("stored foo");
+            expect(output).toContain(
+                'replaceInFile("files/collision.txt"): path is resolved relative to the application root, but paths prefixed with "files/" are deprecated and previously referred to "collision.txt"',
+            );
+        });
+    });
+});
+
 describe("build script", () => {
     it("should handle build script with default export", async () => {
         expect.assertions(1);

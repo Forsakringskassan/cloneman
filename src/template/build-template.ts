@@ -131,7 +131,7 @@ export interface BuildTemplateResult {
      *
      * @public
      * @since v1.5.0
-     * @param filePath - Path relative to the template root.
+     * @param filePath - Path relative to application root.
      * @param content - Content to add to the existing JSON.
      * @returns A promise resolved when the updated file has been written.
      */
@@ -164,7 +164,7 @@ export interface BuildTemplateResult {
      *
      * @public
      * @since v1.8.0
-     * @param filePath - Path relative to the template root.
+     * @param filePath - Path relative to application root.
      * @param content - Content to write to the file.
      * @returns A promise resolved when the file has been written.
      */
@@ -310,7 +310,13 @@ export async function buildTemplate(options: {
         ) {
             const [match, pattern, replacement] =
                 args.length === 3 ? args : [undefined, ...args];
-            return replaceInFile(resolveTemplateFilePath(targetDir, filePath), {
+            const resolvedPath = await resolveReplaceInFilePath(
+                logger,
+                targetDir,
+                filesDir,
+                filePath,
+            );
+            return replaceInFile(resolvedPath, {
                 match,
                 pattern,
                 replacement,
@@ -338,6 +344,57 @@ export async function buildTemplate(options: {
         writeFile: writeFile.bind(undefined, { filesDir }),
         files,
     };
+}
+
+/**
+ * Resolves the path for `replaceInFile`. Paths are relative to the application
+ * root but older versions resolved them relative to the build target directory,
+ * so callers had to pass `files/...`. That form still works but is deprecated.
+ */
+async function resolveReplaceInFilePath(
+    logger: Console,
+    targetDir: string,
+    filesDir: string,
+    filePath: string,
+): Promise<string> {
+    const resolved = resolveTemplateFilePath(filesDir, filePath);
+    const legacy = resolveTemplateFilePath(targetDir, filePath);
+    const isLegacyPath = path
+        .normalize(filePath)
+        .startsWith(`files${path.sep}`);
+    const resolvedExists = await exists(resolved);
+    const legacyExists = isLegacyPath && (await exists(legacy));
+    const suggested = path.relative("files", filePath);
+
+    if (resolvedExists) {
+        /* the application has a file at this path, but so does the template
+         * via the deprecated `files/` prefix: the application file wins but
+         * older versions would have used the other one */
+        if (legacyExists) {
+            logger.warn(
+                `replaceInFile("${filePath}"): path is resolved relative to the application root, but paths prefixed with "files/" are deprecated and previously referred to "${suggested}". Use "${suggested}" if that is the intended file.`,
+            );
+        }
+        return resolved;
+    }
+
+    if (legacyExists) {
+        logger.warn(
+            `replaceInFile("${filePath}"): paths prefixed with "files/" are deprecated, use a path relative to the application root instead (e.g. "${suggested}").`,
+        );
+        return legacy;
+    }
+
+    return resolved;
+}
+
+async function exists(filePath: string): Promise<boolean> {
+    try {
+        await fs.access(filePath);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 async function prepareFolders(
