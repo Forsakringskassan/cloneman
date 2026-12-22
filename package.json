@@ -71,7 +71,7 @@
     "detect-indent": "8.0.0",
     "is-ci": "4.1.0",
     "nano-spawn": "3.0.0",
-    "sort-package-json": "4.1.0",
+    "sort-package-json": "4.2.0",
     "tar": "8.1.10",
     "yargs": "18.2.1",
     "yocto-spinner": "1.2.2"
