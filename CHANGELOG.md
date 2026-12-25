@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [1.34.1](https://github.com/Forsakringskassan/cloneman/compare/v1.34.0...v1.34.1) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update dependency sort-package-json to v4.2.0 ([4b5f190](https://github.com/Forsakringskassan/cloneman/commit/4b5f1906d535aa34967843d9ff9bff8a7a04a1b3))
+* **deps:** update dependency sort-package-json to v4.2.1 ([ea2bea3](https://github.com/Forsakringskassan/cloneman/commit/ea2bea3b1443695d30dec449108c39a646c57cfb))
+* **deps:** update dependency tar to v8.1.10 ([88ea1ec](https://github.com/Forsakringskassan/cloneman/commit/88ea1ec5fbf7e4d3bd2a7d3d5744b78dac0411dd))
+* **deps:** update dependency tar to v8.1.12 ([80fdc92](https://github.com/Forsakringskassan/cloneman/commit/80fdc9216f4cd19e4dec7f5a399ba9887f465c59))
+
 ## [1.34.0](https://github.com/Forsakringskassan/cloneman/compare/v1.33.2...v1.34.0) (2026-12-20)
 
 ### Features
