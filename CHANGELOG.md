@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [1.34.2](https://github.com/Forsakringskassan/cloneman/compare/v1.34.1...v1.34.2) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8.2.0 ([cc63161](https://github.com/Forsakringskassan/cloneman/commit/cc631610807ca440668d04a981a4d2ec21a0f907))
+* **deps:** update dependency tar to v8.2.1 ([ea1fd08](https://github.com/Forsakringskassan/cloneman/commit/ea1fd08ba16659661e0e3987a91a25a8ccc48056))
+* **deps:** update dependency tar to v8.2.2 [security] ([0c61a6a](https://github.com/Forsakringskassan/cloneman/commit/0c61a6a9a0d52876e070ee6903c878e88bcc5dd2))
+
 ## [1.34.1](https://github.com/Forsakringskassan/cloneman/compare/v1.34.0...v1.34.1) (2026-12-25)
 
 ### Bug Fixes
